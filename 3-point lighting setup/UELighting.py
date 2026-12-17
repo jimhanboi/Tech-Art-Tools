@@ -2,12 +2,12 @@
 # Select your object and select the amount of light intensity you'd prefer in the "3-point Lighting" tab
 
 import unreal
-import sys
+import os
 
-folder = r"D:\Degree\Y2S2\sembreak\art test"
-if folder not in sys.path:
-    sys.path.append(folder)
-
+# find this script's own folder and file name
+SCRIPT_PATH = os.path.abspath(__file__)
+FOLDER = os.path.dirname(SCRIPT_PATH)
+MODULE = os.path.splitext(os.path.basename(SCRIPT_PATH))[0]
 
 def create_lights(strength):
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -42,7 +42,7 @@ def create_lights(strength):
             comp = light.get_component_by_class(unreal.RectLightComponent)
             comp.set_mobility(unreal.ComponentMobility.MOVABLE)
             comp.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
-            comp.set_intensity(strength * 2 * (distance / 100) ** 2 * ratio)
+            comp.set_intensity(strength/2 * (distance / 100) ** 2 * ratio)
             comp.set_attenuation_radius(distance * 4)
             comp.set_source_width(d / 4)
             comp.set_source_height(d / 4)
@@ -62,7 +62,8 @@ def add_menu():
         entry.set_string_command(
             unreal.ToolMenuStringCommandType.PYTHON,
             "",
-            f"import UELighting; UELighting.create_lights({i})"
+            f"import sys, importlib; sys.path.append({FOLDER!r}); "
+            f"importlib.import_module({MODULE!r}).create_lights({i})"
         )
         menu.add_menu_entry("", entry)
 
