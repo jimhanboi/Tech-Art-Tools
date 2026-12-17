@@ -1,3 +1,6 @@
+# After executing script, a new tab named "3-point Lighting" will appear on the top menu bar
+# Select your object and select the amount of light intensity you'd prefer in the "3-point Lighting" tab
+
 import unreal
 import sys
 

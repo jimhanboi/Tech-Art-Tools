@@ -1,3 +1,5 @@
+# Select an object first before running the code
+
 import maya.cmds as cmds
 
 obj = cmds.ls(selection=True)[0]
